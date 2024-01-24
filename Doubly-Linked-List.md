@@ -46,7 +46,7 @@ print(myList)
 * Inserts a new element `value` at the back of the list.
 * Increases size by 1.
 
-### Example
+#### Example
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new()
@@ -95,7 +95,7 @@ print(myList)
 * Removes the last element from the list and returns it.
 * Decreases size by 1.
 
-### Example
+#### Example
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({5, 5, 2})
@@ -118,7 +118,7 @@ print(myList)
 * Concatenates `list` with the `other`. 
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
 
-### Example
+#### Example
 ```lua
 local list = require("datatypes.list")
 local myList1 = list.List.new({5, 5, 2})
@@ -148,7 +148,7 @@ print(myList1)
 * Transfers all elements in `other` to the list and places them after the element at position `index`.
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
 
-### Example
+#### Example
 ```lua
 local list = require("datatypes.list")
 local myList1 = list.List.new({1, "Start", "End", 7})
