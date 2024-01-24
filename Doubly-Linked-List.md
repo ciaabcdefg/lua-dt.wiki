@@ -163,6 +163,27 @@ print(myList1)
 ```
 [1, Start, 4, 5, 6, End, 7]
 ```
+---
 
+### ⚠️ `list.clear(deep: bool [default: true]): void` ⚠️
+**Warning:** This method is not guaranteed to work correctly; the nodes themselves may not be picked up by the GC at all. \
+**Time complexity:** $\Theta(n)$ for $n$ elements if `deep` is `true`, otherwise $\Theta(1)$
+* If `deep` is `true`, all references to the nodes containing the data are removed one by one. The references to the front and back nodes are removed, then the size is set to zero.
+* Otherwise, only the references to the front and back nodes are removed, then the size is set to zero.
 
+#### Example
+```lua
+local list = require("src.datatypes.list")
+local myList1 = list.List.new({5, 4, 2, 1, 10, 2})
+
+print(myList1)
+
+myList1.clear()
+print(myList1)
+```
+**Output**: 
+```
+[5, 4, 2, 1, 10, 2]
+[]
+```
 
