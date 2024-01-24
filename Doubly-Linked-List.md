@@ -112,6 +112,70 @@ print(myList)
 2
 [5, 5]
 ```
+---
+
+### `list.popFront(value: any): any`
+**Time complexity:** $\Theta(1)$
+* Removes the first element from the list and returns it.
+* Decreases size by 1.
+
+#### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({5, 7, 2})
+
+print(myList)
+print(myList.popFront())
+print(myList)
+```
+**Output**: 
+```
+[5, 7, 2]
+5
+[7, 2]
+```
+
+---
+
+### `list.find(value: any): number`
+**Time complexity:** $O(n)$
+* Finds the first matching element and returns its index.
+* If none exists, `nil` is returned.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
+
+print(myList.find("Hi"))
+print(myList.find(8))
+```
+**Output**: 
+```
+7
+nil
+```
+
+---
+
+### `list.findNode(value: any): Node`
+**Time complexity:** $O(n)$
+* Finds the first matching element and returns the node containing it.
+* If none exists, `nil` is returned.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
+
+print(myList.findNode("Hi"))
+print(myList.findNode(8))
+```
+**Output**: 
+```
+Node: value = Hi
+nil
+```
 
 ---
 
@@ -173,7 +237,7 @@ print(myList1)
 
 #### Example
 ```lua
-local list = require("src.datatypes.list")
+local list = require("datatypes.list")
 local myList1 = list.List.new({5, 4, 2, 1, 10, 2})
 
 print(myList1)
