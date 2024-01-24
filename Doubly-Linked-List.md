@@ -231,7 +231,7 @@ Node: value = Mark
 ### `list.getRange(indexStart: number, indexEnd: number): List`
 **Time complexity:** $O(n)$
 * Returns a new (shallowly copied) list of elements from `indexStart` to `indexEnd`.
-* Indices are normalized in a similar way to `list.find` and `list.get`.
+* Indices are normalized similarly to `list.find` and `list.get`.
 * If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
 
 ### Example
@@ -253,7 +253,7 @@ print(myList.getRange(4, 4))
 ### `list.getNodeRange(indexStart: number, indexEnd: number): table`
 **Time complexity:** $O(n)$
 * Returns a new (shallowly copied) table of nodes from `indexStart` to `indexEnd`.
-* Indices are normalized in a similar way to `list.find` and `list.get`.
+* Indices are normalized similarly to `list.find` and `list.get`.
 * If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
 
 ### Example
@@ -268,6 +268,89 @@ print(table.unpack(myList.getNodeRange(4, 4)))
 ```
 Node: value = 5 Node: value = 6 Node: value = 7 Node: value = 8
 Node: value = 4
+```
+
+---
+
+### `list.replaceAll(replaceWith: any, predicate: any [default: nil]): void`
+**Time complexity:** $\Theta(n)$
+* Replaces elements with respect to `predicate`.
+* If `predicate` is `nil`, all elements will be replaced with `replaceWith`.
+* If `predicate` is not a function, a new function that returns `true` if the value at each element is equal to `predicate`, otherwise `false`, is created and assigned to `predicate` at runtime.
+* If `predicate` is a single-argument function, it will be used to select which elements to replace. Otherwise, depending on the function itself, this method may or may not work correctly.
+
+### Example
+```lua
+local myList = list.List.new({5, 4, 3, 2, "Undefined", "Another One"})
+
+myList.replaceAll(-999, function(value)
+    if type(value) == "string" then return true end
+    return false
+end)
+print(myList)
+
+myList.replaceAll(123)
+print(myList)
+```
+**Output**: 
+```
+[5, 4, 3, 2, -999, -999]
+[123, 123, 123, 123, 123, 123]
+```
+
+---
+
+### `list.set(index: number, value: any): void`
+**Time complexity:** $O(n)$
+* Sets the element at `index` to `value`.
+* Indices are normalized similarly to `list.find` and `list.get`.
+* Improper values of `index` result in no change.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({7, 7, 7})
+
+myList.set(2, 512)
+myList.set(1000, 123)
+print(myList)
+```
+**Output**: 
+```
+[7, 512, 7]
+```
+
+---
+
+### `list.remove(index: number): void`
+**Time complexity:** $O(n)$
+* Removes the element at `index` and returns it.
+* Indices are normalized similarly to `list.find` and `list.get`.
+* Improper values of `index` result in no change.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({"One", 2, "Three", 4, "Five"})
+
+myList.remove(1)
+print(myList)
+
+myList.remove(2)
+print(myList)
+
+myList.remove(-1)
+print(myList)
+
+myList.remove(2315)
+print(myList)
+```
+**Output**: 
+```
+[2, Three, 4, Five]
+[2, 4, Five]
+[2, 4]
+[2, 4]
 ```
 
 ---
