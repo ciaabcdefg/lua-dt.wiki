@@ -29,7 +29,16 @@ print(myList)
 
 ---
 
-## Operations
+## Attributes
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `list.size` | `number` | An integer denoting the size of the list. |
+| `list.front` | `Node` | The node at the front of the list. For empty lists, this is `nil` by default. |
+| `list.back` | `Node` | The node at the back of the list. Like `list.front`, this is `nil` for empty arrays. |
+---
+
+## Methods
 ### `list.pushBack(value: any): void`
 **Time complexity:** $\Theta(1)$
 
