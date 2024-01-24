@@ -250,6 +250,28 @@ print(myList.getRange(4, 4))
 
 ---
 
+### `list.getNodeRange(indexStart: number, indexEnd: number): table`
+**Time complexity:** $O(n)$
+* Returns a new (shallowly copied) table of nodes from `indexStart` to `indexEnd`.
+* Indices are normalized in a similar way to `list.find` and `list.get`.
+* If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
+
+print(table.unpack(myList.getNodeRange(5, 100)))
+print(table.unpack(myList.getNodeRange(4, 4)))
+```
+**Output**: 
+```
+Node: value = 5 Node: value = 6 Node: value = 7 Node: value = 8
+Node: value = 4
+```
+
+---
+
 ### `list.concat(other: List, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Concatenates `list` with the `other`. 
