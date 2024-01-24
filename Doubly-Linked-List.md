@@ -41,5 +41,23 @@ print(myList)
 ## Methods
 ### `list.pushBack(value: any): void`
 **Time complexity:** $\Theta(1)$
+* Inserts a new element `value` at the back of the list.
 
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new()
 
+print(myList)
+myList.pushBack(2)
+print(myList)
+
+myList.pushBack("Hello")
+print(myList)
+```
+**Output**: 
+```
+[]
+[2]
+[2, Hello]
+```
