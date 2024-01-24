@@ -116,7 +116,7 @@ print(myList)
 ### `list.concat(other: list, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Concatenates `list` with the `other`. 
-* If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it into an empty list. By default, this is set to `true`.
+* If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
 
 ### Example
 ```lua
@@ -141,6 +141,26 @@ print(myList1)
 [5, 5, 2, 9, 8, End]
 ```
 
+---
+
+### `list.splice(other: list, index: number, clean: bool [default: true]): void`
+**Time complexity:** $\Theta(1)$
+* Transfers all elements in `other` to the list and places them after the element at position `index`.
+* If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList1 = list.List.new({1, "Start", "End", 7})
+local myList2 = list.List.new({4, 5, 6})
+
+myList1.splice(myList2, 2)
+print(myList1)
+```
+**Output**: 
+```
+[1, Start, 4, 5, 6, End, 7]
+```
 
 
 
