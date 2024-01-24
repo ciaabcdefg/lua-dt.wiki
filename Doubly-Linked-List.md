@@ -12,7 +12,8 @@ A **doubly linked list** is a data structure consisting of data holders known as
 * Initializes a new list. If `fromTable` is empty, this creates an empty list. 
 * Otherwise, the list is initialized according to `fromTable`.
 
-### Examples
+**Examples** \
+\
 This creates an empty list.
 ```lua
 local list = require("datatypes.list")
@@ -48,7 +49,7 @@ print(myList)
 * Inserts a new element `value` at the back of the list.
 * Increases size by 1.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new()
@@ -74,7 +75,7 @@ print(myList)
 * Inserts a new element `value` at the front of the list.
 * Increases size by 1.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({1, 5, 4, 2})
@@ -97,7 +98,7 @@ print(myList)
 * Removes the last element from the list and returns it.
 * Decreases size by 1.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({5, 5, 2})
@@ -119,7 +120,7 @@ print(myList)
 * Removes the first element from the list and returns it.
 * Decreases size by 1.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({5, 7, 2})
@@ -142,7 +143,7 @@ print(myList)
 * Finds the first matching element and returns its index.
 * If none exists, `nil` is returned.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
@@ -163,7 +164,7 @@ nil
 * Finds the first matching element and returns the node containing it.
 * If none exists, `nil` is returned.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
@@ -186,7 +187,7 @@ nil
 * `index` ranges from 1 to `list.size` and additionally, the range `-1` to `-list.size` is also accepted. Having `index` as `-1` and `-list.size` will return the last and first elements respectively.
 * If `index` is out of range, `nil` is returned.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({"Mark", "John", "James", "David"})
@@ -210,7 +211,7 @@ nil
 * `index` ranges from 1 to `list.size` and additionally, the range `-1` to `-list.size` is also accepted. Having `index` as `-1` and `-list.size` will return the last and first elements respectively.
 * If `index` is out of range, `nil` is returned.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({"Mark", "John", "James", "David"})
@@ -234,7 +235,7 @@ Node: value = Mark
 * Indices are normalized similarly to `list.find` and `list.get`.
 * If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
@@ -256,7 +257,7 @@ print(myList.getRange(4, 4))
 * Indices are normalized similarly to `list.find` and `list.get`.
 * If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
@@ -279,7 +280,7 @@ Node: value = 4
 * If `predicate` is not a function, a new function that returns `true` if the value at each element is equal to `predicate`, otherwise `false`, is created and assigned to `predicate` at runtime.
 * If `predicate` is a single-argument function, it will be used to select which elements to replace. Otherwise, depending on the function itself, this method may or may not work correctly.
 
-### Example
+**Example**
 ```lua
 local myList = list.List.new({5, 4, 3, 2, "Undefined", "Another One"})
 
@@ -306,7 +307,7 @@ print(myList)
 * Indices are normalized similarly to `list.find` and `list.get`.
 * Improper values of `index` result in no change.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({7, 7, 7})
@@ -328,7 +329,7 @@ print(myList)
 * Indices are normalized similarly to `list.find` and `list.get`.
 * Improper values of `index` result in no change.
 
-### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList = list.List.new({"One", 2, "Three", 4, "Five"})
@@ -360,7 +361,7 @@ print(myList)
 * Concatenates `list` with the `other`. 
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList1 = list.List.new({5, 5, 2})
@@ -390,7 +391,7 @@ print(myList1)
 * Transfers all elements in `other` to the list and places them after the element at position `index`.
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList1 = list.List.new({1, "Start", "End", 7})
@@ -411,7 +412,7 @@ print(myList1)
 * If `deep` is `true`, all references to the nodes containing the data are removed one by one. The references to the front and back nodes are removed, then the size is set to zero.
 * Otherwise, only the references to the front and back nodes are removed, then the size is set to zero.
 
-#### Example
+**Example**
 ```lua
 local list = require("datatypes.list")
 local myList1 = list.List.new({5, 4, 2, 1, 10, 2})
@@ -426,4 +427,3 @@ print(myList1)
 [5, 4, 2, 1, 10, 2]
 []
 ```
-
