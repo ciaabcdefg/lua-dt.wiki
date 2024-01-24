@@ -7,7 +7,7 @@ A **doubly linked list** is a data structure consisting of data holders known as
 ---
 
 ## Initialization
-### `List.new(fromTable: table [default: {}]): list`
+### `List.new(fromTable: table [default: {}]): List`
 **Time complexity:** $\Theta(n)$ for $n$ elements in `fromTable`
 * Initializes a new list. If `fromTable` is empty, this creates an empty list. 
 * Otherwise, the list is initialized according to `fromTable`.
@@ -228,7 +228,29 @@ Node: value = Mark
 
 ---
 
-### `list.concat(other: list, clean: bool [default: true]): void`
+### `list.getRange(indexStart: number, indexEnd: number): List`
+**Time complexity:** $O(n)$
+* Returns a new (shallowly copied) list of elements from `indexStart` to `indexEnd`.
+* Indices are normalized in a similar way to `list.find` and `list.get`.
+* If `indexEnd` exceeds `list.size`, the resulting list is a list containing elements from `indexStart` to the end of the list.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
+
+print(myList.getRange(5, 100))
+print(myList.getRange(4, 4))
+```
+**Output**: 
+```
+[5, 6, 7, 8]
+[4]
+```
+
+---
+
+### `list.concat(other: List, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Concatenates `list` with the `other`. 
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
@@ -258,7 +280,7 @@ print(myList1)
 
 ---
 
-### `list.splice(other: list, index: number, clean: bool [default: true]): void`
+### `list.splice(other: List, index: number, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Transfers all elements in `other` to the list and places them after the element at position `index`.
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it back to an empty list.
