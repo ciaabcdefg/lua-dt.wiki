@@ -2,9 +2,11 @@
 
 A **doubly linked list** is a data structure consisting of data holders known as **nodes**. A **node** contains the data, the references to the previous and next nodes in the list. While accessing data on the list is slow, it allows data of multiple types, be it a number, a string, a table; anything. The doubly linked list is similar to the regular singly linked list, except the latter can only be traversed in only direction.
 
+---
+
 ## Initialization
-### `List.new(fromTable: table [optional]): list`
-**Time complexity:** $O(n)$ for $n$ elements in `fromTable`
+### `List.new(fromTable: table [default: {}]): list`
+**Time complexity:** $\Theta(n)$ for $n$ elements in `fromTable`
 * Initializes a new list. If `fromTable` is empty, this creates an empty list. 
 * Otherwise, the list is initialized according to `fromTable`.
 
@@ -42,6 +44,7 @@ print(myList)
 ### `list.pushBack(value: any): void`
 **Time complexity:** $\Theta(1)$
 * Inserts a new element `value` at the back of the list.
+* Increases size by 1.
 
 ### Example
 ```lua
@@ -61,3 +64,83 @@ print(myList)
 [2]
 [2, Hello]
 ```
+
+---
+
+### `list.pushFront(value: any): void`
+**Time complexity:** $\Theta(1)$
+* Inserts a new element `value` at the front of the list.
+* Increases size by 1.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({1, 5, 4, 2})
+
+print(myList)
+
+myList.pushFront("Front")
+print(myList)
+```
+**Output**: 
+```
+[1, 5, 4, 2]
+[Front, 1, 5, 4, 2]
+```
+
+---
+
+### `list.popBack(value: any): any`
+**Time complexity:** $\Theta(1)$
+* Removes the last element from the list and returns it.
+* Decreases size by 1.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({5, 5, 2})
+
+print(myList)
+print(myList.popBack())
+print(myList)
+```
+**Output**: 
+```
+[5, 5, 2]
+2
+[5, 5]
+```
+
+---
+
+### `list.concat(other: list, clean: bool [default: true]): any`
+**Time complexity:** $\Theta(1)$
+* Concatenates `list` with the `other`. 
+* If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it into an empty list. By default, this is set to `true`.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList1 = list.List.new({5, 5, 2})
+local myList2 = list.List.new({9, 8, "End"})
+local myList3 = list.List.new({"Front"})
+
+myList1.concat(myList2)
+print(myList1)
+print(myList2)
+
+myList3.concat(myList1, false)
+print(myList3)
+print(myList1)
+```
+**Output**: 
+```
+[5, 5, 2, 9, 8, End]
+[]
+[Front, 5, 5, 2, 9, 8, End]
+[5, 5, 2, 9, 8, End]
+```
+
+
+
+
