@@ -179,6 +179,55 @@ nil
 
 ---
 
+### `list.get(index: number): any`
+**Equivalent to:** `list(index)` \
+**Time complexity:** $O(n)$ or $\Theta(index)$ if $index \leq n$
+* Returns the value at `index`.
+* `index` ranges from 1 to `list.size` and additionally, the range `-1` to `-list.size` is also accepted. Having `index` as `-1` and `-list.size` will return the last and first elements respectively.
+* If `index` is out of range, `nil` is returned.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({"Mark", "John", "James", "David"})
+
+print(myList.get(-1))
+print(myList(2))
+print(myList(100))
+```
+**Output**: 
+```
+David
+John
+nil
+```
+
+---
+
+### `list.getNode(index: number): Node`
+**Time complexity:** $O(n)$ or $\Theta(index)$ if $index \leq n$
+* Returns the node at `index`.
+* `index` ranges from 1 to `list.size` and additionally, the range `-1` to `-list.size` is also accepted. Having `index` as `-1` and `-list.size` will return the last and first elements respectively.
+* If `index` is out of range, `nil` is returned.
+
+### Example
+```lua
+local list = require("datatypes.list")
+local myList = list.List.new({"Mark", "John", "James", "David"})
+
+print(myList.getNode(2))
+print(myList.getNode(-2))
+print(myList.getNode(-4))
+```
+**Output**: 
+```
+Node: value = John
+Node: value = James
+Node: value = Mark
+```
+
+---
+
 ### `list.concat(other: list, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Concatenates `list` with the `other`. 
