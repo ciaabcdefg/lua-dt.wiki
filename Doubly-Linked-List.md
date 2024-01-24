@@ -113,7 +113,7 @@ print(myList)
 
 ---
 
-### `list.concat(other: list, clean: bool [default: true]): any`
+### `list.concat(other: list, clean: bool [default: true]): void`
 **Time complexity:** $\Theta(1)$
 * Concatenates `list` with the `other`. 
 * If `clean` is `true`, then `other` will be cleared of its node references (the actual nodes stay), reverting it into an empty list. By default, this is set to `true`.
