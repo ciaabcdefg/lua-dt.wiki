@@ -1,6 +1,9 @@
 # Doubly Linked List - `list.lua`
 \
-A **doubly linked list** is a data structure consisting of data holders known as **nodes**. A **node** contains the data, the references to the previous and next nodes in the list. While accessing data on the list is slow, it allows quick front and back insertions and deletions, which is useful for implementing other structures that exclusively rely on these functionalities. The doubly linked list is similar to the regular singly linked list, except the latter can only be traversed in one direction.
+A **doubly linked list** is a data structure consisting of data holders known as **nodes**. A **node** contains the data, the references to the previous and next nodes in the list. While accessing data on the list is slow, it allows quick front and back insertions and deletions, which is useful for implementing other structures that exclusively rely on these functionalities. 
+\
+\
+The doubly linked list is similar to the regular singly linked list, except the latter can only be traversed in one direction.
 
 ---
 
