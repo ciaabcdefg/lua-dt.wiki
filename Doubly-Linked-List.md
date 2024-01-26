@@ -20,7 +20,7 @@ The doubly linked list is similar to the regular singly linked list, except the 
 \
 This creates an empty list.
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new()
 
 print(myList)
@@ -29,7 +29,7 @@ print(myList)
 
 On the other hand, this creates an initialized list from a table.
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 2, 3, "FooBar", 5})
 
 print(myList)
@@ -55,7 +55,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new()
 
 print(myList)
@@ -81,7 +81,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 5, 4, 2})
 
 print(myList)
@@ -104,7 +104,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({5, 5, 2})
 
 print(myList)
@@ -126,7 +126,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({5, 7, 2})
 
 print(myList)
@@ -149,7 +149,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
 
 print(myList.find("Hi"))
@@ -170,7 +170,7 @@ nil
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, "Hi"})
 
 print(myList.findNode("Hi"))
@@ -193,7 +193,7 @@ nil
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({"Mark", "John", "James", "David"})
 
 print(myList.get(-1))
@@ -217,7 +217,7 @@ nil
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({"Mark", "John", "James", "David"})
 
 print(myList.getNode(2))
@@ -241,7 +241,7 @@ Node: value = Mark
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
 
 print(myList.getRange(5, 100))
@@ -263,7 +263,7 @@ print(myList.getRange(4, 4))
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({1, 2, 3, 4, 5, 6, 7, 8})
 
 print(table.unpack(myList.getNodeRange(5, 100)))
@@ -313,7 +313,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({7, 7, 7})
 
 myList.set(2, 512)
@@ -335,7 +335,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList = list.List.new({"One", 2, "Three", 4, "Five"})
 
 myList.remove(1)
@@ -367,7 +367,7 @@ print(myList)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList1 = list.List.new({5, 5, 2})
 local myList2 = list.List.new({9, 8, "End"})
 local myList3 = list.List.new({"Front"})
@@ -397,7 +397,7 @@ print(myList1)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList1 = list.List.new({1, "Start", "End", 7})
 local myList2 = list.List.new({4, 5, 6})
 
@@ -418,7 +418,7 @@ print(myList1)
 
 **Example**
 ```lua
-local list = require("datatypes.list")
+local list = require("list")
 local myList1 = list.List.new({5, 4, 2, 1, 10, 2})
 
 print(myList1)
