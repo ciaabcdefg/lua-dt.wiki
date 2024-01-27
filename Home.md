@@ -7,4 +7,5 @@ This wiki contains the documentation for lua-dt, a Lua 5.4 data structure librar
   * Dynamic Array (ArrayList)
 * Stack: `stack.lua`
 * Queue: `queue.lua`
+* Generic Tree: `tree.lua`
 * Disjoint Set Union (Union-Find): `dsu.lua`
